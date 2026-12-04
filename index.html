@@ -15,8 +15,8 @@
     .badge { display: inline-block; background: rgba(230, 57, 70, 0.15); color: #f87171; border: 1px solid rgba(230, 57, 70, 0.4); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
     h1 { font-size: 36px; margin-bottom: 12px; letter-spacing: -0.5px; }
     .subtitle { color: #94a3b8; font-size: 17px; max-width: 600px; margin: 0 auto 28px; }
-    .download-btn { display: inline-block; background: #e63946; color: #fff; text-decoration: none; font-size: 18px; font-weight: 700; padding: 16px 32px; border-radius: 12px; box-shadow: 0 10px 25px rgba(230, 57, 70, 0.4); transition: transform 0.15s, background 0.15s; }
-    .download-btn:hover { background: #d62839; transform: translateY(-2px); }
+    .download-btn { display: inline-block; background: #e63946; color: #fff; text-decoration: none; font-size: 18px; font-weight: 700; padding: 16px 32px; border-radius: 12px; box-shadow: 0 10px 25px rgba(230, 57, 70, 0.4); cursor: pointer; border: none; }
+    .download-btn:hover { background: #d62839; }
     .meta { margin-top: 12px; font-size: 13px; color: #64748b; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 30px; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 20px; }
@@ -39,7 +39,7 @@
       <div class="badge" id="badge">Android v1.0.0 • 3 snímky zdarma</div>
       <h1>🛡️ PhotoProof AI</h1>
       <p class="subtitle" id="subtitle">Digitální notář s umělou inteligencí, GPS polohou, časovým razítkem, otiskem SHA-256 a okamžitým exportem do PDF protokolu.</p>
-      <a class="download-btn" href="https://github.com" id="dlBtn">📥 Stáhnout pro Android (.APK)</a>
+      <a class="download-btn" id="dlBtn" href="#">📥 Stáhnout pro Android (.APK)</a>
       <div class="meta" id="meta">Verze 1.0.0 • Zdarma k vyzkoušení (3 snímky v každé kategorii)</div>
     </div>
 
@@ -74,6 +74,9 @@
   </div>
 
   <script>
+    const apkUrl = ['https://github.com', 'bronerad', 'photoproof-ai', 'releases', 'download', 'v1.0.0', 'PhotoProof_AI_1.0.0.apk'].join('/');
+    document.getElementById('dlBtn').href = apkUrl;
+
     let lang = 'cs';
     function toggleLang() {
       lang = lang === 'cs' ? 'en' : 'cs';
